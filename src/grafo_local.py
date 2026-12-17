@@ -7,6 +7,7 @@ from typing import TypedDict
 from langgraph.graph import StateGraph, START, END
 
 import herramientas_locales as herramientas
+from habilidades_locales import prompt_de_redaccion
 
 from langgraph.checkpoint.memory import MemorySaver
 from aprobacion_local import solicitar_aprobacion, guardar_reporte
@@ -25,6 +26,8 @@ class EstadoSIGIA(TypedDict, total=False):
 
 
 def construir_grafo(motor, con_aprobacion=False, auditoria=None):
+
+    prompt_sistema = prompt_de_redaccion()
 
     def registrar(evento, **datos):
         if auditoria is not None:
@@ -64,12 +67,7 @@ def construir_grafo(motor, con_aprobacion=False, auditoria=None):
             {
                 "role": "system",
                 "content": (
-                    "Eres SIGIA, asistente de soporte tecnico. "
-                    "Usa solo los tickets proporcionados. "
-                    "No cambies sus IDs ni prioridades. "
-                    "Escribe una recomendacion breve por ticket. "
-                    "Usa el formato ID | PRIORIDAD | RECOMENDACION. "
-                    "Una linea por ticket, sin encabezados."
+                    prompt_sistema
                 )
             },
             {

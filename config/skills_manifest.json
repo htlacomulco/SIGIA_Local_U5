@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "skills": {
+    "priorizar_tickets": {
+      "sha256": "c077bb88bbc4f6f09ea2619ac9526f9391376115cd44eb082a47d040b97be2b4"
+    },
+    "redactar_borrador": {
+      "sha256": "2e7b844c1646fba3386a8b85d9536fdf099933211353823113728c999ca15c1a"
+    },
+    "guardar_reporte": {
+      "sha256": "d0b1dca50077daa01e7d87646f40a0afcd5651612dbf881ccfedd2394b97425c"
+    }
+  }
+}

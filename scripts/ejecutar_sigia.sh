@@ -25,6 +25,8 @@ exec docker run --rm -i --pull never \
   -v "$RAIZ/salidas:/app/salidas:rw" \
   -v "$MODELO:/modelos/qwen3-0.6b-int8:ro" \
   -v "$RAIZ/evidencias:/app/evidencias:rw" \
+  -v "$RAIZ/skills:/app/skills:ro" \
+  -v "$RAIZ/config:/app/config:ro" \
   -w /app/src \
   sigia-local-u5:0.1 \
   python main.py

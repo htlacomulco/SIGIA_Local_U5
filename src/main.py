@@ -65,6 +65,39 @@ def main():
         localidad["interfaces_activas"]
     )
 
+    from habilidades_locales import cargar_habilidades
+    from habilidades_locales import prompt_de_redaccion
+
+    try:
+        habilidades = cargar_habilidades()
+        prompt_de_redaccion(habilidades)
+
+    except Exception as error:
+
+        auditoria.registrar(
+            "habilidades_bloqueadas",
+            motivo=type(error).__name__
+        )
+
+        auditoria.registrar(
+            "fin",
+            aprobado=False,
+            motivo="habilidades_invalidas"
+        )
+
+        print("EJECUCION BLOQUEADA POR HABILIDADES INVALIDAS")
+        print(error)
+        print("MODELO NO CARGADO")
+
+        return 3
+
+    auditoria.registrar(
+        "habilidades_validadas",
+        nombres=sorted(habilidades)
+    )
+
+    print("HABILIDADES LOCALES VALIDADAS")
+
     from motor_local import MotorLocal
     from grafo_local import construir_grafo
 
