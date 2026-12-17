@@ -8,6 +8,9 @@ from langgraph.graph import StateGraph, START, END
 
 import herramientas_locales as herramientas
 
+from langgraph.checkpoint.memory import MemorySaver
+from aprobacion_local import solicitar_aprobacion, guardar_reporte
+
 
 class EstadoSIGIA(TypedDict, total=False):
 
@@ -17,9 +20,11 @@ class EstadoSIGIA(TypedDict, total=False):
     metricas: dict
     valido: bool
     validacion: str
+    aprobado: bool
+    archivo: str
 
 
-def construir_grafo(motor):
+def construir_grafo(motor, con_aprobacion=False):
 
     def consultar(estado):
 
@@ -156,6 +161,27 @@ def construir_grafo(motor):
     grafo.add_edge(START, "consultar")
     grafo.add_edge("consultar", "redactar")
     grafo.add_edge("redactar", "verificar")
-    grafo.add_edge("verificar", END)
+    if not con_aprobacion:
+        grafo.add_edge("verificar", END)
+        return grafo.compile()
 
-    return grafo.compile()
+    grafo.add_node("aprobar", solicitar_aprobacion)
+    grafo.add_node("guardar", guardar_reporte)
+
+    def ruta_validacion(estado):
+        return "aprobar" if estado.get("valido") is True else END
+
+    def ruta_aprobacion(estado):
+        return "guardar" if estado.get("aprobado") is True else END
+
+    grafo.add_conditional_edges(
+        "verificar", ruta_validacion, ["aprobar", END]
+    )
+
+    grafo.add_conditional_edges(
+        "aprobar", ruta_aprobacion, ["guardar", END]
+    )
+
+    grafo.add_edge("guardar", END)
+
+    return grafo.compile(checkpointer=MemorySaver())
