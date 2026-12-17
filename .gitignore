@@ -1,0 +1,34 @@
+# Credenciales
+.env
+.env.*
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Modelos
+modelos/
+models/
+.cache/
+*.safetensors
+*.bin
+*.onnx
+*.gguf
+
+# Memoria y auditoria
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+*.log
+
+# Evidencias y salidas privadas
+evidencias/*
+salidas/*
+
+# macOS
+.DS_Store
