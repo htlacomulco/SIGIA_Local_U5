@@ -1,0 +1,30 @@
+[
+  {
+    "ticket_id": "T-201",
+    "descripcion": "Falla de correo institucional",
+    "estado": "ABIERTO",
+    "impacto": "alto",
+    "urgencia": "alta"
+  },
+  {
+    "ticket_id": "T-202",
+    "descripcion": "Problemas de acceso al sistema",
+    "estado": "ABIERTO",
+    "impacto": "medio",
+    "urgencia": "alta"
+  },
+  {
+    "ticket_id": "T-203",
+    "descripcion": "Solicitud de instalacion de software",
+    "estado": "ABIERTO",
+    "impacto": "bajo",
+    "urgencia": "baja"
+  },
+  {
+    "ticket_id": "T-204",
+    "descripcion": "Problema de impresion resuelto",
+    "estado": "CERRADO",
+    "impacto": "bajo",
+    "urgencia": "baja"
+  }
+]
