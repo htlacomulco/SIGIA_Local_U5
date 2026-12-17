@@ -1,0 +1,205 @@
+{
+  "modelo": "qwen3-0.6b-int8",
+  "archivos": {
+    ".cache/huggingface/.gitignore": {
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    ".cache/huggingface/CACHEDIR.TAG": {
+      "bytes": 191,
+      "sha256": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d"
+    },
+    ".cache/huggingface/download/.gitattributes.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/.gitattributes.metadata": {
+      "bytes": 101,
+      "sha256": "088d62c3a17889e9ec8520e8bcc95fa2447d07349c0e94b4e17de6d55904988d"
+    },
+    ".cache/huggingface/download/README.md.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/README.md.metadata": {
+      "bytes": 101,
+      "sha256": "12106dc563ff34dab1c3d73e22fec5cd86a2efafbc18091e8d9a3413a07d9ea7"
+    },
+    ".cache/huggingface/download/added_tokens.json.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/added_tokens.json.metadata": {
+      "bytes": 101,
+      "sha256": "faef47154a35d554beab312dc61d5e83196373456c6624b0927b8591884dec32"
+    },
+    ".cache/huggingface/download/config.json.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/config.json.metadata": {
+      "bytes": 100,
+      "sha256": "ede186f878431af85d34062ea738303056f0f39bee7556101f5f8cdb37074ad2"
+    },
+    ".cache/huggingface/download/generation_config.json.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/generation_config.json.metadata": {
+      "bytes": 101,
+      "sha256": "b7a79961fa066d517eccca67267a86c4f21ce905dead6bcd1b75085d073fea38"
+    },
+    ".cache/huggingface/download/merges.txt.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/merges.txt.metadata": {
+      "bytes": 101,
+      "sha256": "0d17f215f0694936e6e53c83e62d18221923f7bbf2e5f4c5fe6c4a7809b320b5"
+    },
+    ".cache/huggingface/download/openvino_detokenizer.bin.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/openvino_detokenizer.bin.metadata": {
+      "bytes": 125,
+      "sha256": "75ad902cb046164ed35c81e6491de408581220fdbd513c55298ada010ac903b8"
+    },
+    ".cache/huggingface/download/openvino_detokenizer.xml.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/openvino_detokenizer.xml.metadata": {
+      "bytes": 101,
+      "sha256": "38ef5992858d68d7684f1c36830c826158eb655c8a710e81561173ac62e18775"
+    },
+    ".cache/huggingface/download/openvino_model.bin.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/openvino_model.bin.metadata": {
+      "bytes": 124,
+      "sha256": "eaeca3755eaf8d65ef245bc572828534934b19af4c787c42db169d15700425fd"
+    },
+    ".cache/huggingface/download/openvino_model.xml.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/openvino_model.xml.metadata": {
+      "bytes": 101,
+      "sha256": "5d503f70217bee6ed15b25e5aa0f3e1c19c033730790b35d78ca58d593e9bc84"
+    },
+    ".cache/huggingface/download/openvino_tokenizer.bin.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/openvino_tokenizer.bin.metadata": {
+      "bytes": 125,
+      "sha256": "a3760669be6a7916753f34a52ccf79db3917946d62f5af185c0729ac26bb7563"
+    },
+    ".cache/huggingface/download/openvino_tokenizer.xml.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/openvino_tokenizer.xml.metadata": {
+      "bytes": 100,
+      "sha256": "8050273b9eef075ca52eb3aec456fcf5030081d0a41d0d837f0ab7915ea96ce6"
+    },
+    ".cache/huggingface/download/special_tokens_map.json.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/special_tokens_map.json.metadata": {
+      "bytes": 101,
+      "sha256": "f1c43e972460b4641981d31a55940684b8864ac8e8d0e0ec36f95fc933f833c1"
+    },
+    ".cache/huggingface/download/tokenizer.json.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/tokenizer.json.metadata": {
+      "bytes": 125,
+      "sha256": "d8872cd93c0af318dee27c630574e8cf9c199a39d988217dac9b94c42690c90a"
+    },
+    ".cache/huggingface/download/tokenizer_config.json.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/tokenizer_config.json.metadata": {
+      "bytes": 101,
+      "sha256": "ca9d28930bced5c5ab1336410b6869301007fb169161b7888e2e410582e3ab31"
+    },
+    ".cache/huggingface/download/vocab.json.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".cache/huggingface/download/vocab.json.metadata": {
+      "bytes": 101,
+      "sha256": "52ba29cd52c712e4f90ba97122b8476908cf3f64a3133b0adf227641e8611ab9"
+    },
+    ".gitattributes": {
+      "bytes": 1570,
+      "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+    },
+    "README.md": {
+      "bytes": 3996,
+      "sha256": "cb8f5baee21ff9ec72abb7368c7df67db21f165c207f9d0b60bf5a3613510056"
+    },
+    "added_tokens.json": {
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+    },
+    "config.json": {
+      "bytes": 766,
+      "sha256": "37f864a9383c29f83a81175edc2ea2d6b4f2a768d75def06d11cfae9ed0552d8"
+    },
+    "generation_config.json": {
+      "bytes": 214,
+      "sha256": "81051cd3f6e77013827148d0b8a6ead93f8ac390d5ab805f849199f0af6a08db"
+    },
+    "merges.txt": {
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    "openvino_detokenizer.bin": {
+      "bytes": 2189717,
+      "sha256": "d73093f72c80ebcaffb76a192727170ecd3c6a06c4df52df0e76b3f70ad9d7f7"
+    },
+    "openvino_detokenizer.xml": {
+      "bytes": 11369,
+      "sha256": "5f6ba78f4af50b1d8fb169b62231910a0f93a6c5cd8f717e2dd387b8c636ad78"
+    },
+    "openvino_model.bin": {
+      "bytes": 597735060,
+      "sha256": "182f4fc0409ce3296c6509d5a2926830df2f71c45de337eaa9a53778e9f48a64"
+    },
+    "openvino_model.xml": {
+      "bytes": 2749656,
+      "sha256": "389efdb5840492bce2ab6d09a31d4ec8063a6aae00ff659805d17151157fcda2"
+    },
+    "openvino_tokenizer.bin": {
+      "bytes": 5588868,
+      "sha256": "1e31f7285e95a4d08f1e5516c5099f96e169253100b4919db936990fa1923395"
+    },
+    "openvino_tokenizer.xml": {
+      "bytes": 27295,
+      "sha256": "13e45249ab6433bc30333ca6a6fcc047808c10e811217edd268d2608cf3886d5"
+    },
+    "special_tokens_map.json": {
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+    },
+    "tokenizer.json": {
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    "tokenizer_config.json": {
+      "bytes": 9706,
+      "sha256": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0"
+    },
+    "vocab.json": {
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  }
+}

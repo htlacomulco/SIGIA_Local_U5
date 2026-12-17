@@ -101,6 +101,37 @@ def main():
     from motor_local import MotorLocal
     from grafo_local import construir_grafo
 
+    from integridad_modelo import verificar_modelo
+
+    try:
+        integridad = verificar_modelo(ruta)
+
+    except Exception as error:
+
+        auditoria.registrar(
+            "modelo_bloqueado",
+            motivo=type(error).__name__
+        )
+
+        auditoria.registrar(
+            "fin",
+            aprobado=False,
+            motivo="modelo_no_autorizado"
+        )
+
+        print("MODELO BLOQUEADO POR INTEGRIDAD")
+        print(error)
+        print("INFERENCIA NO INICIADA")
+
+        return 4
+
+    auditoria.registrar(
+        "modelo_integro",
+        **integridad
+    )
+
+    print("INTEGRIDAD DEL MODELO VALIDADA")
+
     motor = MotorLocal(ruta, "CPU")
 
     agente = construir_grafo(
