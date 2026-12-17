@@ -1,0 +1,8 @@
+# SIGIA Local U5
+# No requiere API keys.
+
+# Variables opcionales para Bash.
+# SIGIA_MODELO_HOST=/ruta/al/modelo/int8
+# SIGIA_IMAGEN_TAR=/ruta/imagen-sigia.tar
+
+# La ejecucion permanece aislada de la red.
