@@ -10,6 +10,7 @@ mkdir -p "$RAIZ/salidas"
 
 exec docker run --rm -i --pull never \
   --platform linux/amd64 \
+  --name sigia-local-u5-demo \
   --network none \
   -e TZ=America/Mexico_City \
   -e LANG=C.UTF-8 \
@@ -23,6 +24,7 @@ exec docker run --rm -i --pull never \
   -v "$RAIZ/datos:/app/datos:ro" \
   -v "$RAIZ/salidas:/app/salidas:rw" \
   -v "$MODELO:/modelos/qwen3-0.6b-int8:ro" \
+  -v "$RAIZ/evidencias:/app/evidencias:rw" \
   -w /app/src \
   sigia-local-u5:0.1 \
   python main.py

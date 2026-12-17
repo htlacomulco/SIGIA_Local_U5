@@ -2,15 +2,26 @@
 
 import json
 import os
+import hashlib
+from pathlib import Path
+from auditoria_local import Auditoria
 from uuid import uuid4
 
 from langgraph.types import Command
 
-from motor_local import MotorLocal
-from grafo_local import construir_grafo
+from guardrail_localidad import exigir_red_aislada
 
 
 def main():
+
+    auditoria = Auditoria()
+
+    auditoria.registrar(
+        "inicio",
+        tarea="priorizar_tickets",
+        dispositivo="CPU",
+        modelo="qwen3-0.6b-int8"
+    )
 
     print("=== SIGIA LOCAL U5 ===")
 
@@ -19,11 +30,50 @@ def main():
         "/modelos/qwen3-0.6b-int8"
     )
 
+    print("\n=== POLITICA DE LOCALIDAD ===")
+
+    try:
+        localidad = exigir_red_aislada()
+
+    except Exception as error:
+
+        auditoria.registrar(
+            "localidad_bloqueada",
+            motivo=type(error).__name__
+        )
+
+        auditoria.registrar(
+            "fin",
+            aprobado=False,
+            motivo="localidad_no_autorizada"
+        )
+
+        print("EJECUCION BLOQUEADA POR LOCALIDAD")
+        print(error)
+        print("MODELO NO CARGADO")
+
+        return 2
+
+    auditoria.registrar(
+        "localidad",
+        **localidad
+    )
+
+    print("POLITICA DE LOCALIDAD VALIDADA")
+    print(
+        "Interfaces activas:",
+        localidad["interfaces_activas"]
+    )
+
+    from motor_local import MotorLocal
+    from grafo_local import construir_grafo
+
     motor = MotorLocal(ruta, "CPU")
 
     agente = construir_grafo(
         motor,
-        con_aprobacion=True
+        con_aprobacion=True,
+        auditoria=auditoria
     )
 
     config = {
@@ -58,6 +108,11 @@ def main():
     print(resultado["validacion"])
 
     if not resultado.get("valido"):
+        auditoria.registrar(
+            "escritura_bloqueada",
+            motivo="borrador_invalido"
+        )
+
         print("BORRADOR INVALIDO. NO GUARDADO.")
         return 1
 
@@ -70,6 +125,12 @@ def main():
     print("Nivel de riesgo: 3")
     print("Estado: ESPERANDO APROBACION")
 
+    auditoria.registrar(
+        "pausa_hitl",
+        accion="guardar_reporte",
+        nivel=3
+    )
+
     try:
         decision = input(
             "Escribe aprobar o rechazar: "
@@ -79,6 +140,12 @@ def main():
 
     if decision != "aprobar":
         decision = "rechazar"
+
+    auditoria.registrar(
+        "decision_humana",
+        decision=decision,
+        accion="guardar_reporte"
+    )
 
     resultado = agente.invoke(
         Command(resume=decision),
@@ -92,8 +159,31 @@ def main():
 
         print("\nREPORTE APROBADO Y GUARDADO")
         print("Archivo:", resultado["archivo"])
+
+        archivo = (
+            Path(__file__).resolve().parent.parent
+            / "salidas" / resultado["archivo"]
+        )
+
+        auditoria.registrar(
+            "reporte_guardado",
+            archivo=archivo.name,
+            sha256=hashlib.sha256(
+                archivo.read_bytes()
+            ).hexdigest()
+        )
     else:
+        auditoria.registrar(
+            "escritura_bloqueada",
+            motivo="rechazado_por_usuario"
+        )
+
         print("\nREPORTE RECHAZADO. NO GUARDADO.")
+
+    auditoria.registrar(
+        "fin",
+        aprobado=resultado.get("aprobado", False)
+    )
 
     return 0
 

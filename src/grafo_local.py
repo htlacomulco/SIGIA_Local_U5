@@ -24,7 +24,11 @@ class EstadoSIGIA(TypedDict, total=False):
     archivo: str
 
 
-def construir_grafo(motor, con_aprobacion=False):
+def construir_grafo(motor, con_aprobacion=False, auditoria=None):
+
+    def registrar(evento, **datos):
+        if auditoria is not None:
+            auditoria.registrar(evento, **datos)
 
     def consultar(estado):
 
@@ -33,6 +37,13 @@ def construir_grafo(motor, con_aprobacion=False):
         print(
             f"[NODO 1] CONSULTAR: {len(tickets)} tickets",
             flush=True
+        )
+
+        registrar(
+            "herramienta",
+            herramienta="priorizar_tickets_abiertos",
+            resultado="ok",
+            cantidad=len(tickets)
         )
 
         return {"tickets": tickets}
@@ -83,6 +94,8 @@ def construir_grafo(motor, con_aprobacion=False):
             for k, v in resultado.items()
             if k != "respuesta"
         }
+
+        registrar("inferencia", **metricas)
 
         return {
             "borrador": texto,
@@ -141,6 +154,13 @@ def construir_grafo(motor, con_aprobacion=False):
         valido = (
             formato_correcto
             and encontrados == esperados
+        )
+
+        registrar(
+            "validacion",
+            valido=valido,
+            cantidad_esperada=len(esperados),
+            cantidad_encontrada=len(encontrados)
         )
 
         return {
