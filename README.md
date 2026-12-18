@@ -155,3 +155,62 @@ Los pesos del modelo, imagen Docker, credenciales,
 auditorias privadas y reportes generados no se
 incluyen en el repositorio publico.
 
+
+## Procedencia y descarga del modelo
+
+- [Modelo original Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B)
+- [Modelo optimizado OpenVINO Qwen3-0.6B INT8](https://huggingface.co/OpenVINO/Qwen3-0.6B-int8-ov)
+- [Ficha tecnica del modelo](docs/MODEL_CARD.md)
+
+La variante INT8 fue seleccionada mediante evaluacion experimental.
+
+Para la ejecucion debe utilizarse la copia autorizada del modelo,
+preparada en la Unidad 5 y validada mediante el manifiesto SHA-256.
+Una nueva descarga debe verificarse antes de sustituir dicha copia.
+
+## Evidencias fotograficas
+
+### Figura 02. Perfil de hardware y modelos disponibles
+
+![Perfil de hardware](docs/capturas/02_SIGIA_Local_Perfil_Hardware_Modelos.png)
+
+### Figura 12. Intervencion humana HITL
+
+![Aprobacion humana](docs/capturas/12_SIGIA_HITL_Pausa_Aprobacion.png)
+
+### Figura 17. Validacion integral de auditoria
+
+![Auditoria](docs/capturas/17_SIGIA_Auditoria_Integral_Validada.png)
+
+### Figura 24. Ejecucion sin Wi-Fi
+
+![Ejecucion offline](docs/capturas/24_SIGIA_Reporte_Generado_Sin_WiFi.png)
+
+### Figura 35. Validacion del SBOM
+
+![SBOM](docs/capturas/35_SIGIA_SBOM_Componentes_Validados.png)
+
+### Figura 44. Reproducibilidad
+
+![Reproducibilidad](docs/capturas/Figura_44_Validacion_Reproducibilidad.png)
+
+### Figura 46. Publicacion verificada en GitHub
+
+![Publicacion](docs/capturas/Figura_46_Publicacion_GitHub.png)
+
+## Video demostrativo y entrega academica
+
+- [Video demostrativo SIGIA Local U5](https://drive.google.com/file/d/1zI3MDeL-_jY0IcIn2YhUYg8sRGRrRa-3/view?usp=share_link)
+- [Carpeta de entrega completa](https://drive.google.com/drive/folders/1VqdQJQl6K935DxbBDKD_LT3YxdYOFgLn?usp=share_link)
+
+La carpeta de entrega contiene el reporte final, codigo fuente,
+checksum SHA-256, video y evidencias tecnicas y fotograficas.
+
+## Version experimental validada
+
+Commit: 5d2097ccdf90b21e56161da38eeeac4bf5594355
+
+El paquete original y el reporte corresponden a esta version.
+Las actualizaciones documentales posteriores no modifican
+el comportamiento del agente ni sus resultados experimentales.
+
